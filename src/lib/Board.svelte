@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { GLYPH, type Tetris } from './tetris.svelte';
+	import { DROP_MS, GLYPH, type Tetris } from './tetris.svelte';
 
 	let { game, cell, variant }: { game: Tetris; cell: number; variant: 'bg' | 'field' } = $props();
 
@@ -28,8 +28,17 @@
 	aria-hidden="true"
 >
 	{#each game.board as row, y (y)}
+		{@const clearing = game.clearing.includes(y)}
 		{#each row as t, x (x)}
-			{#if t}
+			{#if t && clearing}
+				<!-- full row: flash, then dissolve from the center outwards -->
+				<span
+					class="cell animate-clear {s.f}"
+					style:animation-delay="{Math.abs(x - (game.cols - 1) / 2) * 12}ms"
+				>
+					{GLYPH[t]}
+				</span>
+			{:else if t}
 				<span class="cell {s.f}">{GLYPH[t]}</span>
 			{:else}
 				<!-- keep the dot small on big phone cells -->
@@ -38,7 +47,7 @@
 		{/each}
 	{/each}
 	{#each game.pieces as p, i (i)}
-		{#if variant === 'field'}
+		{#if variant === 'field' && !p.dropping}
 			{@const gy = game.landing(p)}
 			<!-- shadow: where the piece will land -->
 			{#each p.cells as [cx, cy], j (j)}
@@ -54,6 +63,7 @@
 			<span
 				class="absolute top-0 left-0 cell {s.a}"
 				style:translate="{(p.x + cx) * cell}px {(p.y + cy) * cell}px"
+				style:transition={p.dropping ? `translate ${DROP_MS}ms ease-in` : null}
 			>
 				{GLYPH[p.t]}
 			</span>

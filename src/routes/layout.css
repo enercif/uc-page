@@ -7,6 +7,22 @@
 	--color-paper: var(--paper);
 	--color-ink: var(--ink);
 	--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	/* line clear: invert-flash, then shrink away. 220ms + max stagger stays under CLEAR_MS (280) */
+	--animate-clear: clear 220ms ease-in both;
+	@keyframes clear {
+		0%,
+		35% {
+			background: var(--ink);
+			color: var(--paper);
+		}
+		100% {
+			background: var(--ink);
+			color: var(--paper);
+			scale: 0 0.2;
+			opacity: 0;
+		}
+	}
 }
 
 :root {

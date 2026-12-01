@@ -58,6 +58,10 @@ export const GLYPH: Record<Type, string> = {
 };
 export const TYPES = Object.keys(SHAPES) as Type[];
 
+// effect timings, the Board animations are tuned to these
+export const DROP_MS = 90;
+export const CLEAR_MS = 280;
+
 export const rand = (n: number) => Math.floor(Math.random() * n);
 const randType = () => TYPES[rand(7)];
 const size = (cells: Cells, i: 0 | 1) => Math.max(...cells.map((c) => c[i])) + 1;
@@ -78,6 +82,8 @@ type Piece = {
 	/** bots only: lane bounds and where they want to go */
 	lane?: [number, number];
 	goal?: { rot: number; x: number };
+	/** hard drop in flight: already at its landing row, locks after DROP_MS */
+	dropping?: boolean;
 };
 
 const SCORE = [0, 100, 300, 500, 800];
@@ -98,6 +104,8 @@ export class Tetris {
 	lines = $state(0);
 	over = $state(false);
 	paused = $state(false);
+	/** full rows playing their clear effect before they collapse */
+	clearing = $state<number[]>([]);
 	level = $derived(Math.floor(this.lines / 10) + 1);
 	speed = $derived(Math.max(80, 800 - (this.level - 1) * 70));
 
@@ -173,20 +181,35 @@ export class Tetris {
 		this.pieces.push({ t, cells, x, y: 0, lane, goal: goal && { rot: goal.rot, x: goal.x } });
 	}
 
+	/** returns true when a line clear effect is pending (the caller must not spawn yet) */
 	private lock(p: Piece, scored = true) {
 		for (const [cx, cy] of p.cells) this.board[p.y + cy][p.x + cx] = p.t;
-		const full = this.board.filter((r) => r.every(Boolean)).length;
-		if (!full) return;
-		this.board = [
-			...Array.from({ length: full }, () => Array<Cell>(this.cols).fill(null)),
-			...this.board.filter((r) => !r.every(Boolean))
-		];
+		const full = this.board.flatMap((r, y) => (r.every(Boolean) ? [y] : []));
+		if (!full.length) return false;
 		if (scored) {
-			this.score += SCORE[full] * this.level;
-			this.lines += full;
+			this.score += SCORE[full.length] * this.level;
+			this.lines += full.length;
+			// player: let the rows play their effect, then collapse and spawn
+			this.clearing = full;
+			setTimeout(() => {
+				this.collapse();
+				this.clearing = [];
+				this.spawn();
+			}, CLEAR_MS);
+			return true;
 		}
+		this.collapse();
 		// other falling pieces may now overlap the shifted stack
 		for (const q of this.pieces) while (q !== p && q.y > 0 && !this.fits(q.cells, q.x, q.y)) q.y--;
+		return false;
+	}
+
+	private collapse() {
+		const keep = this.board.filter((r) => !r.every(Boolean));
+		this.board = [
+			...Array.from({ length: this.rows - keep.length }, () => Array<Cell>(this.cols).fill(null)),
+			...keep
+		];
 	}
 
 	move(p: Piece, dx: number) {
@@ -209,7 +232,6 @@ export class Tetris {
 		return false;
 	}
 
-	/** one gravity step; locks + respawns when it lands */
 	/** where the piece would land right now (for the shadow) */
 	landing(p: Piece) {
 		let y = p.y;
@@ -217,21 +239,23 @@ export class Tetris {
 		return y;
 	}
 
+	/** one gravity step; locks + respawns when it lands */
 	fall(p: Piece) {
+		const i = this.pieces.indexOf(p);
+		if (i < 0) return false;
 		if (this.fits(p.cells, p.x, p.y + 1)) {
 			p.y++;
 			return true;
 		}
-		this.pieces.splice(this.pieces.indexOf(p), 1);
-		this.lock(p, !this.bots);
-		this.spawn(p.lane);
+		this.pieces.splice(i, 1);
+		if (!this.lock(p, !this.bots)) this.spawn(p.lane);
 		return false;
 	}
 
 	tick() {
 		if (this.over || this.paused) return;
 		for (const p of [...this.pieces]) {
-			if (!this.pieces.includes(p)) continue; // a bot reset replaced it this tick
+			if (!this.pieces.includes(p) || p.dropping) continue; // reset this tick / hard drop in flight
 			const g = p.goal;
 			if (g && g.rot > 0) g.rot = this.turn(p) ? g.rot - 1 : 0;
 			else if (g && g.x !== p.x && !this.move(p, Math.sign(g.x - p.x))) g.x = p.x;
@@ -244,14 +268,19 @@ export class Tetris {
 		return this.pieces[0];
 	}
 	act(fn: (p: Piece) => unknown) {
-		if (!this.over && !this.paused && this.current) fn(this.current);
+		if (!this.over && !this.paused && this.current && !this.current.dropping) fn(this.current);
 	}
 	soft() {
 		this.act((p) => this.fall(p) && this.score++);
 	}
+	/** jump to the landing row now (Board slides it there), lock once the slide is done */
 	hard() {
 		this.act((p) => {
-			while (this.fall(p)) this.score += 2;
+			const y = this.landing(p);
+			this.score += 2 * (y - p.y);
+			p.y = y;
+			p.dropping = true;
+			setTimeout(() => this.fall(p), DROP_MS);
 		});
 	}
 }
