@@ -44,4 +44,8 @@
 	font-size: calc(var(--c) * 0.8);
 	text-align: center;
 	overflow: hidden;
+	/* glyph as generated content: never selectable, no user-select:none needed (that made WebKit drag-select crawl) */
+	&::before {
+		content: attr(data-g);
+	}
 }

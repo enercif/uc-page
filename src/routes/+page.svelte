@@ -126,7 +126,7 @@
 		{#each [0, 1] as y (y)}
 			{#each [0, 1, 2, 3] as x (x)}
 				{@const filled = SHAPES[t].some(([a, b]) => a === x && b === y)}
-				<span class="cell {filled ? 'bg-ink/8 text-ink' : 'invisible'}">{GLYPH[t]}</span>
+				<span class="cell {filled ? 'bg-ink/8 text-ink' : 'invisible'}" data-g={GLYPH[t]}></span>
 			{/each}
 		{/each}
 	</div>

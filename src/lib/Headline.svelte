@@ -122,8 +122,7 @@
 			style:top="calc(var(--c) * {b.y})"
 			style:transform-origin="calc(var(--c) * {cx - b.x}) calc(var(--c) * {cy - b.y})"
 			style:transform={o ? `translate(${o.x}px, ${o.y}px) rotate(${o.r}deg)` : null}
-		>
-			{GLYPH[b.t]}
-		</span>
+			data-g={GLYPH[b.t]}
+		></span>
 	{/each}
 </h1>

@@ -35,14 +35,13 @@
 				<span
 					class="cell animate-clear {s.f}"
 					style:animation-delay="{Math.abs(x - (game.cols - 1) / 2) * 12}ms"
-				>
-					{GLYPH[t]}
-				</span>
+					data-g={GLYPH[t]}
+				></span>
 			{:else if t}
-				<span class="cell {s.f}">{GLYPH[t]}</span>
+				<span class="cell {s.f}" data-g={GLYPH[t]}></span>
 			{:else}
 				<!-- keep the dot small on big phone cells -->
-				<span class="cell text-[length:min(calc(var(--c)*0.8),16px)] {s.empty}">.</span>
+				<span class="cell text-[length:min(calc(var(--c)*0.8),16px)] {s.empty}" data-g="."></span>
 			{/if}
 		{/each}
 	{/each}
@@ -54,9 +53,8 @@
 				<span
 					class="absolute top-0 left-0 cell border border-dashed border-ink/40 text-ink/20"
 					style:translate="{(p.x + cx) * cell}px {(gy + cy) * cell}px"
-				>
-					{GLYPH[p.t]}
-				</span>
+					data-g={GLYPH[p.t]}
+				></span>
 			{/each}
 		{/if}
 		{#each p.cells as [cx, cy], j (j)}
@@ -64,9 +62,8 @@
 				class="absolute top-0 left-0 cell {s.a}"
 				style:translate="{(p.x + cx) * cell}px {(p.y + cy) * cell}px"
 				style:transition={p.dropping ? `translate ${DROP_MS}ms ease-in` : null}
-			>
-				{GLYPH[p.t]}
-			</span>
+				data-g={GLYPH[p.t]}
+			></span>
 		{/each}
 	{/each}
 </div>
