@@ -1,1 +1,31 @@
 @import 'tailwindcss';
+
+/* mode-watcher toggles `.dark` on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+	--color-paper: var(--paper);
+	--color-ink: var(--ink);
+	--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+:root {
+	--paper: #f2f0eb;
+	--ink: #1c1b19;
+	color-scheme: light;
+}
+:root.dark {
+	--paper: #131312;
+	--ink: #e9e6df;
+	color-scheme: dark;
+}
+
+/* one ASCII tetris cell (2 chars wide), sized by --c */
+@utility cell {
+	width: var(--c);
+	height: var(--c);
+	line-height: var(--c);
+	font-size: calc(var(--c) * 0.8);
+	text-align: center;
+	overflow: hidden;
+}
