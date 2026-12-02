@@ -3,6 +3,9 @@ import type { GAMES } from '$app/env/public';
 import StackerBackground from './stacker/Background.svelte';
 import StackerHeadline from './stacker/Headline.svelte';
 import StackerPlay from './stacker/Play.svelte';
+import SnakeBackground from './snake/Background.svelte';
+import SnakeHeadline from './snake/Headline.svelte';
+import SnakePlay from './snake/Play.svelte';
 import TetrisBackground from './tetris/Background.svelte';
 import TetrisHeadline from './tetris/Headline.svelte';
 import TetrisPlay from './tetris/Play.svelte';
@@ -13,7 +16,8 @@ export type Game = (typeof GAMES)[number];
 /** what every game brings: autoplay background, its take on the headline, the play screen */
 export const games = {
 	tetris: { Background: TetrisBackground, Headline: TetrisHeadline, Play: TetrisPlay },
-	stacker: { Background: StackerBackground, Headline: StackerHeadline, Play: StackerPlay }
+	stacker: { Background: StackerBackground, Headline: StackerHeadline, Play: StackerPlay },
+	snake: { Background: SnakeBackground, Headline: SnakeHeadline, Play: SnakePlay }
 } satisfies Record<
 	Game,
 	{

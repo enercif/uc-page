@@ -12,13 +12,13 @@ A minimal ASCII "Under Construction" page with a game built in. A bot plays the 
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `tetris`  | The headline is built from tetrominoes that scatter around the cursor, bots stack pieces in the background. Keyboard on desktop, tap/drag/swipe on mobile                                                                             |
 | `stacker` | A crane swings blocks over a tower, drop them in line, overhangs break off. The headline gets lowered into place beam by beam and swings away from the cursor, cranes build towers in the background. Space on desktop, tap on mobile |
+| `snake`   | The headline is made of food, a snake eats its way through it and follows the cursor, bites grow back. Bot snakes graze in the background. Arrows/WASD on desktop, swipe on mobile                                                    |
 
 ### Planned games
 
 | Game       | Desc                                                                         |
 | ---------- | ---------------------------------------------------------------------------- |
 | `mines`    | The headline is hidden under tiles and revealed while clearing the field     |
-| `snake`    | Snakes eat cells out of the headline, little bots put them back              |
 | `invaders` | The headline breaks up into a marching formation that you shoot cell by cell |
 
 Enable games with `GAMES` (see below). `/` picks one of them at random on each visit, `/tetris`, `/stacker`, … always show that game.
