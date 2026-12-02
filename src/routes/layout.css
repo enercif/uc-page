@@ -23,6 +23,24 @@
 			opacity: 0;
 		}
 	}
+
+	/* stacker: cut-off overhang tumbles away */
+	--animate-fall: fall 700ms ease-in forwards;
+	@keyframes fall {
+		to {
+			transform: translateY(400%) rotate(25deg);
+			opacity: 0;
+		}
+	}
+
+	/* stacker headline: beams lowered into place */
+	--animate-lower: lower 450ms cubic-bezier(0.55, 0, 1, 0.45) both;
+	@keyframes lower {
+		from {
+			translate: 0 -400%;
+			opacity: 0;
+		}
+	}
 }
 
 :root {

@@ -2,7 +2,7 @@ import { defineEnvVars } from '@sveltejs/kit/env';
 
 const optional = (fallback: string) => (value: string | undefined) => value || fallback;
 
-const AVAILABLE_GAMES = ['tetris'] as const;
+export const AVAILABLE_GAMES = ['tetris', 'stacker'] as const;
 type Game = (typeof AVAILABLE_GAMES)[number];
 
 /** comma separated list of enabled games; fails the build on unknown names */

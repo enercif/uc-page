@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DROP_MS, GLYPH, type Tetris } from './tetris.svelte';
+	import { DROP_MS, GLYPH, type Tetris } from './engine.svelte';
 
 	let { game, cell, variant }: { game: Tetris; cell: number; variant: 'bg' | 'field' } = $props();
 

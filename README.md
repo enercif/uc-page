@@ -8,20 +8,20 @@ A minimal ASCII "Under Construction" page with a game built in. A bot plays the 
 
 ### Current games
 
-| Game     | Desc                                                                                                                                                      |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tetris` | The headline is built from tetrominoes that scatter around the cursor, bots stack pieces in the background. Keyboard on desktop, tap/drag/swipe on mobile |
+| Game      | Desc                                                                                                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tetris`  | The headline is built from tetrominoes that scatter around the cursor, bots stack pieces in the background. Keyboard on desktop, tap/drag/swipe on mobile                                                                             |
+| `stacker` | A crane swings blocks over a tower, drop them in line, overhangs break off. The headline gets lowered into place beam by beam and swings away from the cursor, cranes build towers in the background. Space on desktop, tap on mobile |
 
 ### Planned games
 
-| Game       | Desc                                                                                                         |
-| ---------- | ------------------------------------------------------------------------------------------------------------ |
-| `stacker`  | A crane drops blocks, tap to place them, overhangs break off. The headline gets lowered into place by cranes |
-| `mines`    | The headline is hidden under tiles and revealed while clearing the field                                     |
-| `snake`    | Snakes eat cells out of the headline, little bots put them back                                              |
-| `invaders` | The headline breaks up into a marching formation that you shoot cell by cell                                 |
+| Game       | Desc                                                                         |
+| ---------- | ---------------------------------------------------------------------------- |
+| `mines`    | The headline is hidden under tiles and revealed while clearing the field     |
+| `snake`    | Snakes eat cells out of the headline, little bots put them back              |
+| `invaders` | The headline breaks up into a marching formation that you shoot cell by cell |
 
-Enable games with `GAMES` (see below). Once there is more than one game, one of the enabled games is picked at random on each visit.
+Enable games with `GAMES` (see below). `/` picks one of them at random on each visit, `/tetris`, `/stacker`, … always show that game.
 
 ## Quick start
 
@@ -44,7 +44,7 @@ Everything is set through `.env` (see [`.env.example`](.env.example)). The value
 | `HEAD_TAGS`   | –                                                     | Meta keywords, comma separated                                                                              |
 | `AUTHOR_NAME` | `@enercif`                                            | Shown as "built by …"                                                                                       |
 | `AUTHOR_URL`  | –                                                     | Link for the author name. No link if empty                                                                  |
-| `GAMES`       | `tetris`                                              | Enabled games, comma separated. Unknown names fail the build                                                |
+| `GAMES`       | all games                                             | Enabled games, comma separated. Unknown names fail the build                                                |
 | `FAVICON`     | bundled icon                                          | Path of a file in `static/` (e.g. `/favicon.png`) or a full URL. A path that does not exist fails the build |
 
 ## Hosting
@@ -63,5 +63,7 @@ pnpm check   # type check
 pnpm lint    # prettier + eslint
 pnpm format  # prettier --write
 ```
+
+Each game lives in `src/lib/<game>/`: `engine.svelte.ts` (game logic), `Background.svelte` (autoplay), `Headline.svelte` (its take on the headline) and `Play.svelte` (field and controls inside the shared `PlayScreen.svelte`). To add one, register it in `src/lib/games.ts` and add its name to `AVAILABLE_GAMES` in `src/env.ts`.
 
 Built with SvelteKit (static adapter), Svelte 5 and Tailwind CSS 4.
