@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { scale } from 'svelte/transition';
 	import { pixels } from '../font';
-	import { reducedMotion } from '../ui';
+	import { rand, reducedMotion } from '../ui';
 	import { DIRS, head, type P } from './engine.svelte';
 
 	// headline made of food; a snake eats its way through, toward the cursor when close. Bites grow back.
@@ -19,14 +19,15 @@
 	const inside = ([x, y]: P) => x >= 0 && y >= 0 && x < px.cols && y < px.rows;
 	const dist = ([x, y]: P, [tx, ty]: P) => Math.abs(x - tx) + Math.abs(y - ty);
 
-	/** cursor cell, else the nearest uneaten letter cell */
+	/** cursor cell, else a random uneaten letter cell, picked anew once it's eaten */
+	let prey = -1;
 	function goal(h: P): P {
 		if (target) return target;
-		let best: P = [h[0] + dir[0], h[1] + dir[1]];
-		cells.forEach((c, i) => {
-			if (!gone[i] && dist(c, h) && dist(c, h) < dist(best, h)) best = c;
-		});
-		return best;
+		if (prey < 0 || gone[prey]) {
+			const left = cells.flatMap((_, i) => (gone[i] ? [] : [i]));
+			prey = left.length ? left[rand(left.length)] : -1;
+		}
+		return cells[prey] ?? [h[0] + dir[0], h[1] + dir[1]];
 	}
 
 	function step() {
