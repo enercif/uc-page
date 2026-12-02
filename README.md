@@ -8,18 +8,18 @@ A minimal ASCII "Under Construction" page with a game built in. A bot plays the 
 
 ### Current games
 
-| Game      | Desc                                                                                                                                                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tetris`  | The headline is built from tetrominoes that scatter around the cursor, bots stack pieces in the background. Keyboard on desktop, tap/drag/swipe on mobile                                                                             |
-| `stacker` | A crane swings blocks over a tower, drop them in line, overhangs break off. The headline gets lowered into place beam by beam and swings away from the cursor, cranes build towers in the background. Space on desktop, tap on mobile |
-| `snake`   | The headline is made of food, a snake eats its way through it and follows the cursor, bites grow back. Bot snakes graze in the background. Arrows/WASD on desktop, swipe on mobile                                                    |
+| Game       | Desc                                                                                                                                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tetris`   | The headline is built from tetrominoes that scatter around the cursor, bots stack pieces in the background. Keyboard on desktop, tap/drag/swipe on mobile                                                                             |
+| `stacker`  | A crane swings blocks over a tower, drop them in line, overhangs break off. The headline gets lowered into place beam by beam and swings away from the cursor, cranes build towers in the background. Space on desktop, tap on mobile |
+| `snake`    | The headline is made of food, a snake eats its way through it and follows the cursor, bites grow back. Bot snakes graze in the background. Arrows/WASD on desktop, swipe on mobile                                                    |
+| `invaders` | The headline marches as a formation, a cannon below shoots it cell by cell and follows the cursor, hits grow back. Bot cannons clear formations in the background. Arrows + space on desktop, drag and hold on mobile                 |
 
 ### Planned games
 
-| Game       | Desc                                                                         |
-| ---------- | ---------------------------------------------------------------------------- |
-| `mines`    | The headline is hidden under tiles and revealed while clearing the field     |
-| `invaders` | The headline breaks up into a marching formation that you shoot cell by cell |
+| Game    | Desc                                                                     |
+| ------- | ------------------------------------------------------------------------ |
+| `mines` | The headline is hidden under tiles and revealed while clearing the field |
 
 Enable games with `GAMES` (see below). `/` picks one of them at random on each visit, `/tetris`, `/stacker`, … always show that game.
 

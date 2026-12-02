@@ -1,5 +1,8 @@
 import type { Component } from 'svelte';
 import type { GAMES } from '$app/env/public';
+import InvadersBackground from './invaders/Background.svelte';
+import InvadersHeadline from './invaders/Headline.svelte';
+import InvadersPlay from './invaders/Play.svelte';
 import StackerBackground from './stacker/Background.svelte';
 import StackerHeadline from './stacker/Headline.svelte';
 import StackerPlay from './stacker/Play.svelte';
@@ -17,7 +20,8 @@ export type Game = (typeof GAMES)[number];
 export const games = {
 	tetris: { Background: TetrisBackground, Headline: TetrisHeadline, Play: TetrisPlay },
 	stacker: { Background: StackerBackground, Headline: StackerHeadline, Play: StackerPlay },
-	snake: { Background: SnakeBackground, Headline: SnakeHeadline, Play: SnakePlay }
+	snake: { Background: SnakeBackground, Headline: SnakeHeadline, Play: SnakePlay },
+	invaders: { Background: InvadersBackground, Headline: InvadersHeadline, Play: InvadersPlay }
 } satisfies Record<
 	Game,
 	{
