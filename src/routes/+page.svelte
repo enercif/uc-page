@@ -191,7 +191,7 @@
 {:else}
 	<!-- ::before is the intro frame, parked just off-screen (clipped) when not animating -->
 	<main
-		class="fixed inset-0 overflow-hidden *:opacity-[var(--fo,1)] before:absolute before:border before:border-ink before:[inset:var(--frame,-2px)] {mobile
+		class="fixed inset-0 overflow-hidden *:opacity-[var(--fo,1)] before:absolute before:[inset:var(--frame,-2px)] before:border before:border-ink {mobile
 			? 'flex flex-col items-center gap-3.5 pt-18'
 			: 'grid grid-cols-[200px_auto_200px] place-content-center items-start gap-14'}"
 		in:build
