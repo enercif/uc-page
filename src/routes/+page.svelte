@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
+	import { cubicInOut } from 'svelte/easing';
 	import { toggleMode } from 'mode-watcher';
 	import { AUTHOR_NAME, AUTHOR_URL, HEAD_DESC, HEAD_TAGS, HEAD_TITLE } from '$app/env/public';
 	import Board from '#lib/Board.svelte';
@@ -69,6 +70,21 @@
 		game = new Tetris(10, 20);
 	}
 	const quit = () => (game = null);
+
+	// game intro: a frame closes in from the screen edges onto the field, then the rest fades in
+	function build(node: HTMLElement) {
+		const m = node.getBoundingClientRect();
+		const f = node.querySelector('[role=application]')!.getBoundingClientRect();
+		const end = [f.top - m.top, m.right - f.right, m.bottom - f.bottom, f.left - m.left];
+		return {
+			duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 800,
+			css: (t: number) => {
+				const e = cubicInOut(Math.min(1, t / 0.7));
+				const frame = end.map((d) => `${d * e}px`).join(' ');
+				return `--frame:${frame};--fo:${Math.max(0, (t - 0.7) / 0.3)}`;
+			}
+		};
+	}
 	const pad = (n: number, sep = '') =>
 		String(n)
 			.padStart(6, '0')
@@ -173,11 +189,13 @@
 		</div>
 	</main>
 {:else}
+	<!-- ::before is the intro frame, parked just off-screen (clipped) when not animating -->
 	<main
-		class="fixed inset-0 overflow-hidden {mobile
+		class="fixed inset-0 overflow-hidden *:opacity-[var(--fo,1)] before:absolute before:border before:border-ink before:[inset:var(--frame,-2px)] {mobile
 			? 'flex flex-col items-center gap-3.5 pt-18'
 			: 'grid grid-cols-[200px_auto_200px] place-content-center items-start gap-14'}"
-		transition:fade={{ duration: 250 }}
+		in:build
+		out:fade={{ duration: 250 }}
 	>
 		<button class="{chip} left-5 sm:left-7" onclick={quit}>{mobile ? '← back' : '← esc'}</button>
 
@@ -201,7 +219,7 @@
 			</div>
 		{:else}
 			<p
-				class="absolute top-7.5 left-1/2 -translate-x-1/2 font-mono text-xs tracking-[0.16em] uppercase opacity-60"
+				class="absolute top-7.5 left-1/2 -translate-x-1/2 font-mono text-xs tracking-[0.16em] text-ink/60 uppercase"
 			>
 				Under Construction · built by {AUTHOR.name}
 			</p>
