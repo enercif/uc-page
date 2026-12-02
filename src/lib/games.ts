@@ -3,6 +3,9 @@ import type { GAMES } from '$app/env/public';
 import InvadersBackground from './invaders/Background.svelte';
 import InvadersHeadline from './invaders/Headline.svelte';
 import InvadersPlay from './invaders/Play.svelte';
+import MinesBackground from './mines/Background.svelte';
+import MinesHeadline from './mines/Headline.svelte';
+import MinesPlay from './mines/Play.svelte';
 import StackerBackground from './stacker/Background.svelte';
 import StackerHeadline from './stacker/Headline.svelte';
 import StackerPlay from './stacker/Play.svelte';
@@ -21,7 +24,8 @@ export const games = {
 	tetris: { Background: TetrisBackground, Headline: TetrisHeadline, Play: TetrisPlay },
 	stacker: { Background: StackerBackground, Headline: StackerHeadline, Play: StackerPlay },
 	snake: { Background: SnakeBackground, Headline: SnakeHeadline, Play: SnakePlay },
-	invaders: { Background: InvadersBackground, Headline: InvadersHeadline, Play: InvadersPlay }
+	invaders: { Background: InvadersBackground, Headline: InvadersHeadline, Play: InvadersPlay },
+	mines: { Background: MinesBackground, Headline: MinesHeadline, Play: MinesPlay }
 } satisfies Record<
 	Game,
 	{
