@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { toggleMode } from 'mode-watcher';
+	import { resolve } from '$app/paths';
 	import {
 		AUTHOR_NAME,
 		AUTHOR_URL,
@@ -26,6 +27,7 @@
 	let w = $state(0);
 	let h = $state(0);
 	let playing = $state(false);
+	let menu = $state<HTMLElement>();
 
 	// /tetris, /stacker force a game; / picks one in the browser, so the prerendered page stays neutral
 	let random = $state<Game | null>(null);
@@ -47,6 +49,32 @@
 <button class="{chip} right-5 sm:right-7" onclick={toggleMode} aria-label="Toggle dark mode">
 	<span class="dark:hidden">[ dark ]</span><span class="hidden dark:inline">[ light ]</span>
 </button>
+
+{#if !playing && GAMES.length > 1 && name}
+	<!-- game picker: native popover (light dismiss, esc), entries are plain links so URLs stay shareable -->
+	<button class="{chip} left-5 sm:left-7" popovertarget="games" transition:fade={{ duration: 250 }}>
+		<span class="text-ink/55">game</span>
+		{name} ▾
+	</button>
+	<nav
+		id="games"
+		popover
+		bind:this={menu}
+		class="fixed inset-auto top-13.5 left-5 m-0 min-w-32 border border-ink/25 bg-paper p-0 font-mono text-xs text-ink open:grid sm:top-14.5 sm:left-7"
+	>
+		{#each GAMES as g (g)}
+			<a
+				class="px-2.5 py-1.5 outline-none hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper"
+				href={resolve('/[[game=game]]', { game: g })}
+				aria-current={g === name ? 'page' : undefined}
+				onclick={() => menu?.hidePopover()}
+			>
+				{g === name ? '▸' : '\u00a0'}
+				{g}
+			</a>
+		{/each}
+	</nav>
+{/if}
 
 {#if !playing}
 	<main
